@@ -41,3 +41,8 @@
 .button:hover{
     background-color: #ebebeb;
 }
+
+.button:disabled{
+    background-color: #ebebeb;
+    cursor: auto;
+}
