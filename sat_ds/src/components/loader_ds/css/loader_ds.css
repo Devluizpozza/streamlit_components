@@ -1,0 +1,257 @@
+/* Overlay — cobre todo o viewport, bloqueia interação */
+#loader-ds-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* fadeout começa após --loader-duration, dura 0.4s */
+    animation: loader-ds-fadeout 0.4s ease var(--loader-duration, 5000ms) forwards;
+}
+
+/* Card central */
+.loader-ds-card {
+    display: inline-flex;
+    padding: 24px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    border-radius: 8px;
+    border: 1px solid #DDD;
+    background: #FFF;
+}
+
+/* Título "Carregando dados..." */
+.loader-ds-title {
+    color: #333;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 21px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 26px;
+    letter-spacing: -0.21px;
+    margin: 0;
+}
+
+/* Contêiner da barra de progresso */
+.loader-ds-bar-wrapper {
+    position: relative;
+    display: flex;
+    width: min(584px, calc(100vw - 100px));
+    padding: 6px 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1px solid #CCC;
+    background: #F5F5F5;
+    box-shadow: 2px 1px 2px 0 rgba(0, 0, 0, 0.10) inset;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Preenchimento animado da barra */
+.loader-ds-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    border-radius: 4px 0 0 4px;
+    background: #416C42;
+    animation: loader-ds-progress var(--loader-duration, 5000ms) linear forwards;
+}
+
+/* Label dentro da barra — cor verde, visível onde o fill ainda não cobriu */
+.loader-ds-bar-label {
+    position: relative;
+    z-index: 2;
+    color: #416C42;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 20px;
+    letter-spacing: -0.12px;
+    white-space: nowrap;
+}
+
+/* Cópia branca do label — ocupa toda a barra, clip revela da esquerda igual ao fill */
+.loader-ds-bar-label-white {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    color: #FFF;
+    font-family: Roboto, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 20px;
+    letter-spacing: -0.12px;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: loader-ds-label-reveal var(--loader-duration, 5000ms) linear forwards;
+}
+
+/* Estimativa de tempo */
+.loader-ds-time {
+    color: #333;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.14px;
+    margin: 0;
+}
+
+/* Modo manual: sem fade-out automático — overlay fica até ser removido pelo Python */
+#loader-ds-overlay.loader-ds-manual {
+    animation: none;
+}
+
+/* Modo manual: barra indeterminada (não sabe quanto falta) */
+#loader-ds-overlay.loader-ds-manual .loader-ds-bar-fill {
+    width: 35%;
+    border-radius: 4px;
+    animation: lds-indeterminate 1.8s ease-in-out infinite;
+}
+
+/* Modo manual com duração conhecida: verde cresce, branca cobre — loop infinito */
+#loader-ds-overlay.loader-ds-manual.loader-ds-manual-timed .loader-ds-bar-fill {
+    width: 0%;
+    border-radius: 4px 0 0 4px;
+    animation: loader-fill-loop calc(var(--loader-duration, 15000ms) * 2) linear infinite;
+}
+
+#loader-ds-overlay.loader-ds-manual.loader-ds-manual-timed .loader-ds-bar-cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: #F5F5F5;
+    z-index: 1;
+    animation: loader-cover-loop calc(var(--loader-duration, 15000ms) * 2) linear infinite;
+}
+
+#loader-ds-overlay.loader-ds-manual.loader-ds-manual-timed .loader-ds-bar-label-white {
+    clip-path: inset(0 100% 0 0);
+    animation: loader-label-loop calc(var(--loader-duration, 15000ms) * 2) linear infinite;
+}
+
+@keyframes loader-fill-loop {
+    0%   { width: 0%; }
+    50%  { width: 100%; }
+    100% { width: 100%; }
+}
+
+@keyframes loader-cover-loop {
+    0%   { width: 0%; }
+    50%  { width: 0%; }
+    100% { width: 100%; }
+}
+
+@keyframes loader-label-loop {
+    0%   { clip-path: inset(0 100% 0 0%); }
+    50%  { clip-path: inset(0 0%   0 0%); }
+    100% { clip-path: inset(0 0%   0 100%); }
+}
+
+@keyframes lds-indeterminate {
+    0%   { left: -40%; width: 35%; }
+    50%  { left: 55%;  width: 35%; }
+    100% { left: 110%; width: 35%; }
+}
+
+/* Modo manual: white label clipa acompanhando a barra indeterminada */
+#loader-ds-overlay.loader-ds-manual .loader-ds-bar-label-white {
+    animation: lds-clip-indeterminate 1.8s ease-in-out infinite;
+    clip-path: inset(0 100% 0 0);
+}
+
+@keyframes lds-clip-indeterminate {
+    0%   { clip-path: inset(0 100% 0 0%);  }
+    20%  { clip-path: inset(0 65%  0 0%);  }
+    50%  { clip-path: inset(0 10%  0 55%); }
+    80%  { clip-path: inset(0 0%   0 65%); }
+    100% { clip-path: inset(0 0%   0 100%);}
+}
+
+/* Countdown regressivo abaixo da barra */
+.loader-ds-countdown {
+    position: relative;
+    height: 20px;
+    width: 100%;
+}
+
+.loader-ds-countdown span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    color: #333;
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.14px;
+    animation: lds-countdown-tick 1s step-end forwards;
+}
+
+@keyframes lds-countdown-tick {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* Dark label multi-step: precisa de altura explícita pois filhos são todos absolute */
+.loader-ds-bar-label.loader-ds-bar-label-multi {
+    min-width: 260px;
+    height: 20px;
+    /* position: relative já vem de .loader-ds-bar-label */
+}
+
+/* White label multi-step: mantém position:absolute e inset:0 do original — sem overrides */
+
+/* Step spans — válido para dark e white label */
+.loader-ds-bar-label-multi .lds-s {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+}
+
+@keyframes loader-ds-progress {
+    from { width: 0%; }
+    to   { width: 100%; }
+}
+
+@keyframes loader-ds-label-reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes loader-ds-fadeout {
+    from { opacity: 1; pointer-events: all; }
+    to   { opacity: 0; pointer-events: none; visibility: hidden; }
+}

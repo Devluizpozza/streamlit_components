@@ -1,21 +1,56 @@
 /* -------------------------------------------------------
    Info Bar — barra informativa genérica
-   Cor, borda e texto são definidos por instância via parâmetros.
    ------------------------------------------------------- */
 
 .info-bar-ds {
-   display: flex;
-   width: 100%;
-   padding: 15px;
-   align-items: flex-start;
-   border-radius: 4px;
-   flex: 1 0 0;
-   font-family: Roboto, sans-serif;
-   font-size: 14px;
-   font-style: normal;
-   font-weight: 400;
-   line-height: 20px;
-   letter-spacing: -0.14px;
-   color: var(--color-info);
-   box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    padding: 15px;
+    align-items: center;
+    border-radius: 4px;
+    flex: 1 0 0;
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.14px;
+    color: var(--color-info);
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+.info-bar-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-bar-icon-left {
+    font-family: 'Material Symbols Rounded', sans-serif;
+    font-size: 22px;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    color: #6A9B53;
+    width: 22px;
+    height: 19px;
+    aspect-ratio: 22 / 19;
+    flex-shrink: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-bar-icon-right {
+    cursor: pointer;
+    font-family: 'Material Symbols Rounded', sans-serif;
+    font-size: 20px;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    color: #B4B4B4;
+    width: 17px;
+    height: 20px;
+    aspect-ratio: 17 / 20;
+    flex-shrink: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
 }

@@ -19,37 +19,42 @@
    background: var(--color-bg-light);
 }
 
-/* Tab inativa — também targetamos filhos pois o Streamlit aplica cor própria nos elementos internos */
-.stTabs [role="tab"][aria-selected="false"],
-.stTabs [role="tab"][aria-selected="false"] * {
-   color: var(--color-high-emphasis);
-   font-family: sans-serif;
-   font-style: normal;
-   font-weight: 300;
-   line-height: 16px;
-   font-size: 14px;
-   letter-spacing: -0.14px;
-   border-bottom: none;
+/* Tab inativa — 4× atributo repetido → (0,5,1) para superar Streamlit em contextos aninhados */
+[data-testid="stTab"][data-testid][data-testid][data-testid][aria-selected="false"],
+[data-testid="stTab"][data-testid][data-testid][data-testid][aria-selected="false"] p {
+   color: #264529 !important;
+   font-family: Roboto, sans-serif !important;
+   font-style: normal !important;
+   font-weight: 300 !important;
+   line-height: 16px !important;
+   font-size: 14px !important;
+   letter-spacing: -0.14px !important;
+   border-bottom: none !important;
 }
 
 /* Tab ativa / selecionada */
-.stTabs [role="tab"][aria-selected="true"],
-.stTabs [role="tab"][aria-selected="true"] * {
-   color: var(--color-text-body);
-   font-family: sans-serif;
-   font-style: normal;
-   font-weight: 400;
-   line-height: 20px;
-   font-size: 14px;
-   letter-spacing: -0.14px;
-   background: var(--color-bg-white);
-   border-bottom: none;
+[data-testid="stTab"][data-testid][data-testid][data-testid][aria-selected="true"],
+[data-testid="stTab"][data-testid][data-testid][data-testid][aria-selected="true"] p {
+   color: #333 !important;
+   font-family: Roboto, sans-serif !important;
+   font-style: normal !important;
+   font-weight: 400 !important;
+   line-height: 20px !important;
+   font-size: 14px !important;
+   letter-spacing: -0.14px !important;
+   background: var(--color-bg-white) !important;
+   border-bottom: none !important;
 }
 
 /* Tab panel - área de conteúdo da tab ativa */
 .stTabs [role="tabpanel"] {
    border: 1px solid var(--color-border);
    padding: 12px;
+}
+
+/* padding-top — 4× atributo repetido → (0,4,0) para superar Streamlit em contextos aninhados */
+[role="tabpanel"][role][role][role] {
+   padding-top: 24px !important;
 }
 
 /* Remove hr dentro do tabpanel */

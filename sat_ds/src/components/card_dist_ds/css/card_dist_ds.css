@@ -60,6 +60,25 @@
    gap: 4px;
 }
 
+.card-dist-ds__meta-row {
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   gap: 6px;
+}
+
+.card-dist-ds__meta-label {
+   color: #18181B;
+   font-family: Roboto, sans-serif;
+   font-size: 12px;
+   font-style: normal;
+   font-weight: 700;
+   line-height: normal;
+   letter-spacing: 0.851px;
+   text-transform: uppercase;
+   margin: 0;
+}
+
 .card-dist-ds__meta {
    color: var(--color-text-muted);
    font-family: sans-serif;

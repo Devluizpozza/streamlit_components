@@ -23,8 +23,8 @@
 
 [class*="st-key-button_ds_"] button p,
 [class*="st-key-button_ds_"] button * {
-   color: var(--color-bg-white) !important;
-   font-family: sans-serif !important;
+   color: var(--Components-Button-btn-secundary-text-icon, #fff) !important;
+   font-family: Roboto, sans-serif !important;
    font-size: 14px !important;
    font-style: normal !important;
    font-weight: 400 !important;

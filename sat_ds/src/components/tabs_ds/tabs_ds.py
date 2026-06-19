@@ -1,19 +1,14 @@
 from pathlib import Path
 import streamlit as st
-from theme import inject_theme_css
 
 
 def _load_css() -> None:
-    """Injects component CSS once per session."""
-    inject_theme_css()
-    key = f"_css_loaded_{__name__}"
-    if key not in st.session_state:
-        css_path = Path(__file__).parent / "css" / f"{Path(__file__).stem}.css"
-        st.markdown(
-            f"<style>{css_path.read_text(encoding='utf-8')}</style>",
-            unsafe_allow_html=True,
-        )
-        st.session_state[key] = True
+    """Injects component CSS on every render (required for @st.fragment compatibility)."""
+    css_path = Path(__file__).parent / "css" / f"{Path(__file__).stem}.css"
+    st.markdown(
+        f"<style>{css_path.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
+    )
 
 
 def tabs_ds(titulo: list[str]):

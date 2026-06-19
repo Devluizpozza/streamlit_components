@@ -1,12 +1,30 @@
 /* -------------------------------------------------------
    Card Metric ST — customização de st.metric
-   Estilos base; overrides de action_color e icon são
+   Estilos base; overrides de delta_color, icon e footer são
    injetados por instância via <style> escopado.
    ------------------------------------------------------- */
+
+/* Ancora label+value+delta ao topo — impede que o value mude de posição
+   dependendo de delta estar visível ou não */
+[class*="st-key-card_metric_"] [data-testid="stMetric"] {
+   justify-content: flex-start !important;
+}
 
 /* Remove a seta SVG (▲▼) do delta em todos os card_metric_st */
 [class*="st-key-card_metric_"] [data-testid="stMetricDelta"] svg {
    display: none !important;
+}
+
+/* Tipografia padrão do delta/action — especificidade (0,5,0) para vencer accordeon_ds.css */
+[class*="st-key-card_metric_"][class*="st-key-card_metric_"][class*="st-key-card_metric_"][class*="st-key-card_metric_"] [data-testid="stMetricDelta"],
+[class*="st-key-card_metric_"][class*="st-key-card_metric_"][class*="st-key-card_metric_"][class*="st-key-card_metric_"] [data-testid="stMetricDelta"] * {
+   font-family: Roboto, sans-serif !important;
+   font-size: 10px !important;
+   font-style: normal !important;
+   font-weight: 400 !important;
+   line-height: normal !important;
+   letter-spacing: 0.851px !important;
+   text-transform: uppercase !important;
 }
 
 /* Label (título) e valor do metric card — especificidade (0,5,0) para vencer a regra
@@ -24,4 +42,9 @@
    font-style: normal !important;
    font-weight: 700 !important;
    line-height: 20px !important;
+}
+
+/* Fixa o margin-top do value independente de o delta existir ou não no DOM */
+[class*="st-key-card_metric_"] [data-testid="stMetricValue"] {
+   margin-top: 14px !important;
 }

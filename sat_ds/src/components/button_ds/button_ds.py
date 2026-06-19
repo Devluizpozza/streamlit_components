@@ -2,12 +2,11 @@ import hashlib
 from pathlib import Path
 from urllib.parse import quote
 import streamlit as st
-from theme import ACURACIA_HIGH_EMPHASIS, inject_theme_css
+from theme.colors import ACURACIA_HIGH_EMPHASIS
 
 
 def _load_css() -> None:
     """Injects component CSS on every render (required for @st.fragment compatibility)."""
-    inject_theme_css()
     css_path = Path(__file__).parent / "css" / f"{Path(__file__).stem}.css"
     st.markdown(
         f"<style>{css_path.read_text(encoding='utf-8')}</style>",
@@ -24,6 +23,8 @@ def button_ds(
     enabled_icon: bool = False,
     icon: str = _ICON_SEARCH,
     key: str = "",
+    icon_width: str = "14px",
+    icon_height: str = "14px",
 ) -> bool:
     """
     Reusable Button component — botão pill estilizado com ícone SVG opcional.
@@ -34,18 +35,19 @@ def button_ds(
         enabled_icon: Se True, exibe o ícone SVG antes do texto. Padrão: False.
         icon:         SVG bruto exibido antes do texto (usado quando enabled_icon=True).
         key:          Chave única. Obrigatório quando o mesmo botão aparece mais de uma vez na página.
+        icon_width:   Largura do ícone SVG. Padrão: "14px".
+        icon_height:  Altura do ícone SVG. Padrão: "14px".
 
     Returns:
         True se o botão foi clicado, False caso contrário.
     """
-    _load_css()
-
     key_suffix = key if key else hashlib.md5(title_button.encode()).hexdigest()[:8]
     container_key = f"button_ds_{key_suffix}"
 
-    overrides: list[str] = []
+    css_path = Path(__file__).parent / "css" / f"{Path(__file__).stem}.css"
+    css_parts: list[str] = [css_path.read_text(encoding="utf-8")]
 
-    overrides.append(f"""
+    css_parts.append(f"""
 [class*="st-key-{container_key}"] button {{
     background: {bg_color} !important;
     border-color: {bg_color} !important;
@@ -54,12 +56,12 @@ def button_ds(
 
     if enabled_icon and icon:
         encoded_icon = quote(icon, safe="'")
-        overrides.append(f"""
+        css_parts.append(f"""
 [class*="st-key-{container_key}"] button > div::before {{
     content: '' !important;
     display: inline-block !important;
-    width: 14px !important;
-    height: 14px !important;
+    width: {icon_width} !important;
+    height: {icon_height} !important;
     flex-shrink: 0 !important;
     background-repeat: no-repeat !important;
     background-size: contain !important;
@@ -68,7 +70,7 @@ def button_ds(
 """)
 
     st.markdown(
-        f"<style>{''.join(overrides)}</style>",
+        f"<style>{''.join(css_parts)}</style>",
         unsafe_allow_html=True,
     )
 
